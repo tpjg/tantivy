@@ -426,8 +426,7 @@ impl<D: Document> IndexWriter<D> {
             .spawn(move || {
                 loop {
                     let mut document_iterator = document_receiver_clone
-                        .clone()
-                        .into_iter()
+                        .iter()
                         .filter(|batch| !batch.is_empty())
                         .peekable();
 
